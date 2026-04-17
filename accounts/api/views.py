@@ -74,8 +74,7 @@ class LoginAPIView(APIView):
         serializer = LoginSerializer(data=request.data)
         if serializer.is_valid():
             return Response(serializer.validated_data, status=status.HTTP_200_OK)
-        # Using dispatch signal for failure is handled by django sessions, 
-        # but for DRF we might need to trigger it manually if we want it in logs
+      
         from django.contrib.auth.signals import user_login_failed
         user_login_failed.send(sender=__name__, credentials={'username': request.data.get('email')}, request=request)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)

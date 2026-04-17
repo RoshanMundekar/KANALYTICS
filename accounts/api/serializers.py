@@ -5,7 +5,6 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from accounts.models import OTPVerification
 from django.utils import timezone
 from . import views # optional?
-# from django.contrib.auth import authenticate
 
 User = get_user_model()
 
