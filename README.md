@@ -2,6 +2,15 @@
 
 A secure and modern authentication system for the KANALYTICS platform. This Django project features an enterprise-grade responsive UI along with robust backend authentication flows.
 
+
+---
+
+## Demo Video
+Watch here:https://drive.google.com/file/d/1YS55z-eQuooW-k29jH2Zb2rvYjDN8hT1/view?usp=sharing
+
+---
+
+
 ## Core Features
 *   **Modern Auth UI:** Beautiful split-screen enterprise layout utilizing Tailwind CSS framework for full responsiveness across devices.
 *   **Secure Registration:** Email-based user accounts avoiding traditional usernames as default logins.
