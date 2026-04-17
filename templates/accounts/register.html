@@ -3,73 +3,103 @@
 {% block title %}Register - KANALYTICS{% endblock %}
 
 {% block content %}
-<div class="flex flex-col md:flex-row h-full min-h-screen">
-    <!-- Left Branding Box -->
-    <div class="md:w-1/2 w-full bg-gradient-to-br from-indigo-900 via-purple-900 to-indigo-800 flex flex-col justify-center items-center text-white p-12 relative overflow-hidden">
-        <!-- Abstract Shapes -->
-        <div class="absolute top-0 left-0 w-64 h-64 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-        <div class="absolute top-0 right-0 w-64 h-64 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
-        <div class="absolute -bottom-8 left-20 w-64 h-64 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
-        
-        <div class="relative z-10 text-center">
-            <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Join KANALYTICS</h1>
-            <p class="text-lg md:text-xl text-indigo-100 max-w-md mx-auto">Start your journey today and uncover insights that matter.</p>
-        </div>
-    </div>
-    
-    <!-- Right Form Box -->
-    <div class="md:w-1/2 w-full flex items-center justify-center p-8 bg-white shadow-[0_0_40px_rgba(0,0,0,0.1)] z-20">
-        <div class="max-w-md w-full space-y-8">
-            <div>
-                <h2 class="text-3xl font-bold text-gray-900 tracking-tight">Create an account</h2>
-                <p class="mt-2 text-sm text-gray-600">Please fill out the form to register.</p>
-            </div>
-            <form class="mt-8 space-y-6" method="post" action="{% url 'register' %}">
-                {% csrf_token %}
-                <div class="space-y-4">
-                    <div>
-                        <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
-                        <input id="username" name="username" type="text" autocomplete="username" required class="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm transition-all" placeholder="Choose a username">
-                    </div>
-                    <div>
-                        <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
-                        <input id="email" name="email" type="email" autocomplete="email" required class="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm transition-all" placeholder="Enter your email">
-                    </div>
-                    <div>
-                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
-                        <input id="password" name="password" type="password" autocomplete="new-password" required class="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm transition-all" placeholder="Create a password">
-                    </div>
-                </div>
+{% load static %}
+<div class="min-h-screen flex flex-col">
+    <!-- Top Navbar -->
+    <nav class="bg-white px-8 py-4 shadow flex items-center shrink-0 z-50 relative">
+        <img src="{% static 'images/logo.png' %}" alt="KANALYTICS Logo" class="h-8 w-auto">
+        <span class="ml-3 text-xl font-bold text-indigo-900 tracking-tight"></span>
+    </nav>
 
+    <div class="flex flex-col md:flex-row flex-1">
+        <!-- Left Branding Box -->
+        <div class="md:w-1/2 w-full flex flex-col justify-center items-center text-white p-12 relative overflow-hidden bg-cover bg-center"
+            style="background-image: url('{% static 'images/bg.avif' %}');">
+            <!-- Dark Overlay -->
+            <div class="absolute inset-0 bg-indigo-900/70 mix-blend-multiply"></div>
+
+            <div class="relative z-10 text-center mt-12 md:mt-0">
+                <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Join KANALYTICS</h1>
+                <p class="text-lg md:text-xl text-indigo-200 max-w-md mx-auto">Start your journey today and uncover
+                    insights that matter.</p>
+            </div>
+        </div>
+
+        <!-- Right Form Box -->
+        <div class="md:w-1/2 w-full flex items-center justify-center p-8 bg-white z-20">
+            <div class="max-w-md w-full space-y-8">
                 <div>
-                    <button type="submit" class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 shadow-md hover:shadow-lg transition-all">
-                        Register
-                    </button>
+                    <h2 class="text-3xl font-bold text-gray-900 tracking-tight">Create an account</h2>
+                    <p class="mt-2 text-sm text-gray-600">Please fill out the form to register.</p>
                 </div>
-            </form>
-            <div class="mt-6 text-center text-sm text-gray-600 border-t border-gray-200 pt-6">
-                Already have an account? 
-                <a href="{% url 'login' %}" class="font-medium text-indigo-600 hover:text-indigo-800 transition-colors">Log in here</a>
+                <form class="mt-8 space-y-6" method="post" action="{% url 'register' %}">
+                    {% csrf_token %}
+                    <div class="space-y-4">
+                        <div>
+                            <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                            <input id="username" name="username" type="text" autocomplete="username" required
+                                class="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm transition-all"
+                                placeholder="Choose a username">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
+                            <input id="email" name="email" type="email" autocomplete="email" required
+                                class="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm transition-all"
+                                placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                            <input id="password" name="password" type="password" autocomplete="new-password" required
+                                class="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm transition-all"
+                                placeholder="Create a password">
+                        </div>
+                    </div>
+
+                    <div>
+                        <button type="submit"
+                            class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 shadow-md hover:shadow-lg transition-all">
+                            Register
+                        </button>
+                    </div>
+                </form>
+                <div class="mt-6 text-center text-sm text-gray-600 border-t border-gray-200 pt-6">
+                    Already have an account?
+                    <a href="{% url 'login' %}"
+                        class="font-medium text-indigo-600 hover:text-indigo-800 transition-colors">Log in here</a>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<style>
-@keyframes blob {
-  0% { transform: translate(0px, 0px) scale(1); }
-  33% { transform: translate(30px, -50px) scale(1.1); }
-  66% { transform: translate(-20px, 20px) scale(0.9); }
-  100% { transform: translate(0px, 0px) scale(1); }
-}
-.animate-blob {
-  animation: blob 7s infinite;
-}
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-.animation-delay-4000 {
-  animation-delay: 4s;
-}
-</style>
-{% endblock %}
+    <style>
+        @keyframes blob {
+            0% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+        }
+
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+    </style>
+    {% endblock %}

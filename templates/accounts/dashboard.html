@@ -3,24 +3,23 @@
 {% block title %}Dashboard - KANALYTICS{% endblock %}
 
 {% block content %}
+{% load static %}
 <div class="min-h-screen bg-gray-50 flex flex-col">
     <!-- Navbar -->
-    <nav class="bg-indigo-900 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <span class="text-white text-xl font-bold tracking-tight">KANALYTICS</span>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <span class="text-indigo-100 text-sm hidden md:block">Welcome, {{ user.username }}</span>
-                    <form method="post" action="{% url 'logout' %}" class="inline">
-                        {% csrf_token %}
-                        <button type="submit" class="text-sm bg-indigo-700 hover:bg-indigo-600 text-white px-4 py-2 rounded-md font-medium transition-colors border border-indigo-600">
-                            Logout
-                        </button>
-                    </form>
-                </div>
-            </div>
+    <nav class="bg-white px-8 py-4 shadow flex justify-between items-center shrink-0 z-50 relative">
+        <div class="flex items-center">
+            <img src="{% static 'images/logo.png' %}" alt="KANALYTICS Logo" class="h-8 w-auto">
+            <span class="ml-3 text-xl font-bold text-indigo-900 tracking-tight"></span>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span class="text-black-900 text-sm hidden md:block">Welcome, {{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}" class="inline">
+                {% csrf_token %}
+                <button type="submit"
+                    class="text-sm bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium transition-colors border border-indigo-600 shadow-sm">
+                    Logout
+                </button>
+            </form>
         </div>
     </nav>
 
@@ -29,7 +28,7 @@
         <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
             <div class="px-6 py-8 sm:p-10">
                 <h3 class="text-2xl font-semibold text-gray-900 mb-6 border-b pb-4">Your Profile Overview</h3>
-                
+
                 <dl class="space-y-6 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-6">
                     <div>
                         <dt class="text-sm font-medium text-gray-500">Email Address</dt>
@@ -39,15 +38,21 @@
                         <dt class="text-sm font-medium text-gray-500">Verification Status</dt>
                         <dd class="mt-1 text-base">
                             {% if user.is_verified %}
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                    <svg class="-ml-1 mr-1.5 h-3 w-3 text-green-600" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" /></svg>
-                                    Verified
-                                </span>
+                            <span
+                                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                <svg class="-ml-1 mr-1.5 h-3 w-3 text-green-600" fill="currentColor" viewBox="0 0 8 8">
+                                    <circle cx="4" cy="4" r="3" />
+                                </svg>
+                                Verified
+                            </span>
                             {% else %}
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                                    <svg class="-ml-1 mr-1.5 h-3 w-3 text-red-600" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" /></svg>
-                                    Unverified
-                                </span>
+                            <span
+                                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                <svg class="-ml-1 mr-1.5 h-3 w-3 text-red-600" fill="currentColor" viewBox="0 0 8 8">
+                                    <circle cx="4" cy="4" r="3" />
+                                </svg>
+                                Unverified
+                            </span>
                             {% endif %}
                         </dd>
                     </div>
@@ -56,14 +61,19 @@
                         <dd class="mt-1 text-base text-gray-900">{{ user.date_joined|date:"F j, Y" }}</dd>
                     </div>
                 </dl>
-                
+
                 <div class="mt-10 bg-indigo-50 rounded-lg p-6 border border-indigo-100">
                     <h4 class="text-lg font-medium text-indigo-900 mb-2 flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
                         API Access Tokens
                     </h4>
                     <p class="text-sm text-indigo-700">
-                        To access the KANALYTICS REST API securely, please authenticate via the <code class="bg-indigo-100 px-2 py-1 rounded text-indigo-800 font-mono text-xs">/api/auth/login/</code> endpoint to receive your JWT tokens.
+                        To access the KANALYTICS REST API securely, please authenticate via the <code
+                            class="bg-indigo-100 px-2 py-1 rounded text-indigo-800 font-mono text-xs">/api/auth/login/</code>
+                        endpoint to receive your JWT tokens.
                     </p>
                 </div>
             </div>
